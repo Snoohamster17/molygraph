@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Molygraph | Opportunities</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: '#F95C19', dark: '#0a0a0a', surface: '#111111', stone: '#1c1c1e' },
+          fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { cursor: none; background-color: #0a0a0a; }
+    body { -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    ::-webkit-scrollbar { display: none; }
+    
+    .transition-premium { transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Custom Cursor */
+    #cursor {
+      position: fixed; top: 0; left: 0; width: 10px; height: 10px; 
+      background-color: #F95C19; border-radius: 50%;
+      transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;
+      transition: width 0.3s, height 0.3s, background-color 0.3s;
+      mix-blend-mode: difference;
+    }
+    #cursor.active { width: 64px; height: 64px; background-color: #ffffff; mix-blend-mode: exclusion; }
+
+    /* Viewport Reveals */
+    .reveal-up {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-up.in-view { opacity: 1; transform: translateY(0); }
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    
+    /* Cross-fade Utilities */
+    .hist-img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease-in-out; }
+    .hist-img.active { opacity: 1; }
+
+    /* Masonry Shift for Benefits */
+    @media (min-width: 768px) { .benefits-masonry-drop { margin-top: 10vh; } }
+  </style>
+</head>
+<body class="font-sans text-white bg-dark">
+
+  <div id="cursor"></div>
+
+  <nav class="w-full bg-black/70 backdrop-blur-lg px-6 md:px-12 py-6 flex justify-between items-center fixed top-0 z-50 border-b border-white/10">
+    <a href="#" class="flex items-center gap-3 hover-target cursor-none">
+      <img src="media/molygraph logo.png" alt="Molygraph Logo" class="h-8 w-auto object-contain" />
+    </a>
+    
+    <div class="hidden md:flex gap-12 text-xs font-bold text-gray-300">
+      <a href="#" class="hover:text-white transition-colors hover-target cursor-none">Industries</a>
+      <a href="#" class="hover:text-white transition-colors hover-target cursor-none">Company</a>
+      <a href="#" class="hover:text-white transition-colors hover-target cursor-none">News Room</a>
+    </div>
+  </nav>
+
+  <header class="relative w-full h-[70vh] min-h-[500px] flex items-center px-6 md:px-12 lg:px-24 overflow-hidden border-b border-white/10 mt-16 text-left">
+    <div class="absolute inset-0 bg-dark z-10 opacity-80"></div>
+    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=2070&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover z-0 scale-105 opacity-40 grayscale mix-blend-lighten" alt="Engineering Opportunities" />
+    
+    <div class="relative z-20 w-1/2 reveal-up in-view flex flex-col justify-center h-full">
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white tracking-tight leading-none text-left">
+        Opportunities
+      </h1>
+    </div>
+  </header>
+
+  <main class="relative z-20 bg-dark">
+    
+    <section class="py-32 px-6 md:px-12 lg:px-24 border-b border-white/10">
+      <div class="max-w-[1440px] mx-auto">
+        
+        <div class="flex flex-col lg:flex-row justify-between items-start mb-24 lg:mb-32 reveal-up gap-8 lg:gap-16">
+          <div class="lg:w-1/3">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight whitespace-nowrap">Culture<br/>at Molygraph</h2>
+          </div>
+          <div class="lg:w-1/2">
+            <p class="text-xl md:text-2xl font-bold leading-snug text-white">
+              The experience of working at MG, and what drives us forward where we put employees first. We form the invisible backbones of industrial movement with uncompromised structural longevity.
+            </p>
+          </div>
+        </div>
+        
+        <div class="flex flex-col">
+          
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 py-10 border-t border-white/10 reveal-up hover-target cursor-none group items-start">
+            <div class="md:col-span-3 overflow-hidden rounded-sm">
+              <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop" class="w-full aspect-[16/9] md:aspect-[4/3] object-cover grayscale opacity-70 group-hover:scale-105 transition-transform duration-700" alt="MG Experience" />
+            </div>
+            <div class="md:col-span-3 pt-2">
+              <h3 class="text-lg font-bold text-white">MG Experience</h3>
+            </div>
+            <div class="md:col-span-6 pt-2">
+              <p class="text-gray-400 text-sm md:text-base leading-relaxed max-w-lg">
+                एमजी पर काम करने का अनुभव और एमजी को आगे ले जाने वाले कारक, जहां हम कर्मचारियों को पहले रखते हैं। We prioritize our team to ensure collective success.
+              </p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 py-10 border-t border-white/10 reveal-up hover-target cursor-none group items-start">
+            <div class="md:col-span-3 overflow-hidden rounded-sm">
+              <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop" class="w-full aspect-[16/9] md:aspect-[4/3] object-cover grayscale opacity-70 group-hover:scale-105 transition-transform duration-700" alt="MG Drivers" />
+            </div>
+            <div class="md:col-span-3 pt-2">
+              <h3 class="text-lg font-bold text-white">MG Drivers</h3>
+            </div>
+            <div class="md:col-span-6 pt-2">
+              <p class="text-gray-400 text-sm md:text-base leading-relaxed max-w-lg">
+                We form the invisible backbones of industrial movement. Uncompromised structural longevity drives everything we engineer and every solution we deliver to our partners.
+              </p>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8 py-10 border-t border-white/10 reveal-up hover-target cursor-none group items-start">
+            <div class="md:col-span-3 overflow-hidden rounded-sm">
+              <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?q=80&w=800&auto=format&fit=crop" class="w-full aspect-[16/9] md:aspect-[4/3] object-cover grayscale opacity-70 group-hover:scale-105 transition-transform duration-700" alt="Global Impact" />
+            </div>
+            <div class="md:col-span-3 pt-2">
+              <h3 class="text-lg font-bold text-white">Global Impact</h3>
+            </div>
+            <div class="md:col-span-6 pt-2">
+              <p class="text-gray-400 text-sm md:text-base leading-relaxed max-w-lg">
+                Empowering our 50+ strong engineering group to drive innovative tribological solutions that eliminate mechanical failure across 25+ global markets.
+              </p>
+            </div>
+          </div>
+
+          <div class="w-full border-t border-white/10"></div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="py-32 px-6 md:px-12 lg:px-24 border-b border-white/10 bg-[#050505]">
+      <div class="max-w-[1440px] mx-auto">
+        
+        <div class="mb-16 reveal-up">
+          <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Benefits</h2>
+          <p class="text-sm md:text-base text-gray-500 max-w-md font-light">How working at Molygraph helps your personal life.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-start">
+          
+          <div class="relative w-full h-[450px] lg:h-[600px] rounded-3xl overflow-hidden group hover-target cursor-none reveal-up">
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-70 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-1000 ease-out" alt="Healthcare and Wellbeing" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/60 transition-opacity duration-500"></div>
+            
+            <div class="absolute top-0 left-0 w-full p-8 md:p-12">
+              <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-md drop-shadow-lg">
+                Comprehensive healthcare & wellbeing.
+              </h3>
+            </div>
+
+            <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12">
+              <div class="inline-flex items-center gap-4 px-6 py-3 bg-[#222]/80 backdrop-blur-md border border-white/10 rounded-full text-white text-sm font-medium transition-colors group-hover:bg-white group-hover:text-black">
+                Healthcare <span class="text-lg leading-none">→</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative w-full h-[450px] lg:h-[600px] rounded-3xl overflow-hidden group hover-target cursor-none reveal-up stagger-1">
+            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=1200&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale opacity-70 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-1000 ease-out" alt="Career Growth" />
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/60 transition-opacity duration-500"></div>
+            
+            <div class="absolute top-0 left-0 w-full p-8 md:p-12">
+              <h3 class="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-md drop-shadow-lg">
+                Exposure to diverse global industries.
+              </h3>
+            </div>
+
+            <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12">
+              <div class="inline-flex items-center gap-4 px-6 py-3 bg-[#222]/80 backdrop-blur-md border border-white/10 rounded-full text-white text-sm font-medium transition-colors group-hover:bg-white group-hover:text-black">
+                Career Growth <span class="text-lg leading-none">→</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="py-32 px-6 md:px-12 lg:px-24">
+      <div class="max-w-[1440px] mx-auto">
+        
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-20 reveal-up">Openings</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 relative">
+          
+          <div class="lg:col-span-4 reveal-up">
+            <div class="sticky top-40 flex flex-col gap-6">
+              <h3 class="text-lg font-bold text-white border-b border-white/10 pb-6 mb-6">Filter</h3>
+              
+              <ul class="flex flex-col gap-3">
+                <li class="filter-row py-3 flex justify-between items-center text-sm font-bold text-gray-300 hover:text-white transition-colors cursor-none hover-target">
+                  <span>Department</span>
+                  <span class="filter-arrow transition-transform duration-300">→</span>
+                </li>
+                <li class="filter-row py-3 flex justify-between items-center text-sm font-bold text-gray-300 hover:text-white transition-colors cursor-none hover-target">
+                  <span>Location</span>
+                  <span class="filter-arrow transition-transform duration-300">→</span>
+                </li>
+                <li class="filter-row py-3 flex justify-between items-center text-sm font-bold text-gray-300 hover:text-white transition-colors cursor-none hover-target">
+                  <span>Job Type</span>
+                  <span class="filter-arrow transition-transform duration-300">→</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 flex flex-col reveal-up stagger-1">
+            <h3 class="text-lg font-bold text-white border-b border-white/10 pb-6 mb-2">Current Openings</h3>
+            
+            <div class="flex flex-col">
+              
+              <a href="#" class="job-row group py-8 border-b border-white/10 flex justify-between items-center hover-target cursor-none block">
+                <div class="flex flex-col gap-2">
+                  <h4 class="text-xl md:text-2xl font-bold text-white group-hover:text-brand transition-colors">Business Development Manager</h4>
+                  <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">Indonesia, Thailand, Saudi</p>
+                </div>
+                <span class="job-arrow text-2xl text-gray-400 transition-premium">→</span>
+              </a>
+
+              <a href="#" class="job-row group py-8 border-b border-white/10 flex justify-between items-center hover-target cursor-none block">
+                <div class="flex flex-col gap-2">
+                  <h4 class="text-xl md:text-2xl font-bold text-white group-hover:text-brand transition-colors">Territory Sales Manager</h4>
+                  <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">India</p>
+                </div>
+                <span class="job-arrow text-2xl text-gray-400 transition-premium">→</span>
+              </a>
+
+              <a href="#" class="job-row group py-8 border-b border-white/10 flex justify-between items-center hover-target cursor-none block">
+                <div class="flex flex-col gap-2">
+                  <h4 class="text-xl md:text-2xl font-bold text-white group-hover:text-brand transition-colors">Tribologist</h4>
+                  <p class="text-[10px] uppercase tracking-widest text-gray-400 font-bold">R&D Lab, Palghar</p>
+                </div>
+                <span class="job-arrow text-2xl text-gray-400 transition-premium">→</span>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="w-full bg-[#050505] text-white pt-24 pb-12 px-6 md:px-12 lg:px-24 border-t border-white/5">
+    <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-between items-end gap-12 border-b border-white/10 pb-16">
+      <h2 class="text-4xl md:text-5xl font-bold tracking-tighter">MOLYGRAPH.</h2>
+    </div>
+    <div class="max-w-[1440px] mx-auto flex justify-between items-center pt-8 text-xs text-gray-400">
+      <p>&copy; 2026 Molygraph Lubricants. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth Scroll
+    const lenis = new Lenis({ duration: 1.2, smooth: true });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+
+    // Register GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Custom Cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', (e) => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('.hover-target').forEach(t => {
+      t.addEventListener('mouseenter', () => cursor.classList.add('active'));
+      t.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+
+    // Viewport Reveal Animation
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('in-view'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
+
+  </script>
+</body>
+</html>
